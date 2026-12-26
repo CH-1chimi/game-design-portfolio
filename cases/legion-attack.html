@@ -38,7 +38,13 @@
         <nav aria-label="Main">
           <a href="../index.html#work">Work</a><a href="../index.html#tools">Tools</a
           ><a href="../index.html#career">Experience</a><a href="#contact">Contact</a
-          ><a class="resume" href="../Koh_Chee_Hoe_Game_Designer_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗︎</a>
+          ><a
+            class="resume"
+            href="../Koh_Chee_Hoe_Game_Designer_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Résumé ↗︎</a
+          >
         </nav>
       </div>
     </header>
@@ -53,10 +59,14 @@
             Troop stats doubled at each upgrade. Enemies grew by a fixed amount every stage. I balanced
             the rewards that set the pace of upgrades and the stats on both sides of each fight.
           </p>
-          <a href="#curve">Try the progression model ↓</a>
+          <a href="#curve">Try the progression model ↓</a><br /><a href="#combat-editor"
+            >See the combat editor workflow ↓</a
+          >
         </div>
         <a href="#screens"
-          ><img width="720" height="1280"
+          ><img
+            width="720"
+            height="1280"
             class="cover"
             src="../assets/legion-store-battles.webp"
             alt="Troop formation on the battlefield"
@@ -112,40 +122,112 @@
           economy model to estimate which roster a player could afford at a given stage. Varying the
           resources gave us a range of plausible opponents for the enemy curve.
         </p>
+      </section>
+      <section id="combat-editor">
+        <small>Legion Attack! · Internal design tool</small>
+        <h2>Testing a fight without launching Unity</h2>
+        <p>
+          The roster estimate told us what a player might bring to a stage. I wanted to see how a change
+          to troop or enemy stats would play out in battle.
+        </p>
+        <p>
+          I built a combat editor that let designers adjust stats and run approximate battle simulations
+          in the same place. Other designers used it to balance their sections of the game. We could try
+          several changes before opening Unity to check how the fight actually played.
+        </p>
+        <p>
+          One question I use in these tests is whether a change saves an attack. If it takes the same
+          number of hits to finish a fight, a higher damage number may make little difference to pacing.
+        </p>
+      </section>
+      <section class="lab" id="hits">
+        <small>Independent example · Fictional combat values</small>
+        <h2>When does one point of damage matter?</h2>
+        <p>
+          Take a 1,000 HP enemy and one attack per turn. At 249 damage, four hits leave 4 HP. Try raising
+          the damage by one.
+        </p>
+        <label
+          >Damage per hit <output id="damage">249</output
+          ><input id="attack" type="range" min="220" max="280" value="249"
+        /></label>
+        <div class="health" aria-hidden="true"></div>
+        <p id="hitsResult" role="status"></p>
+        <p>
+          The example isolates one breakpoint with flat damage and no skills or mitigation. The separate
+          browser demo below uses fictional units.
+        </p>
+        <p>
+          To compare two fights, open Balancing Workspace in Combat Lab and capture a baseline. Return to Calculator, change attack and open
+          <strong>A/B Battle</strong>. Select <strong>Calculate A/B battle</strong> to compare the
+          results. This public demo is separate from the internal editor.
+        </p>
+        <p><a href="../tools/universal-combat-lab.html">Open Combat Lab →</a></p>
+      </section>
+
+      <section>
+        <h2>Gameplay and project context</h2>
         <p>
           Legion Attack! was among the stronger retention performers I worked on. I can’t isolate the
           effect of a single balance decision on that result.
         </p>
         <p>
           I worked on both builds shown in the
-          <a href="https://www.youtube.com/watch?v=Qf5YnUXmDcs" target="_blank" rel="noopener noreferrer">earlier recording</a> and
-          <a href="https://www.youtube.com/watch?v=cKFKzhEtm-g" target="_blank" rel="noopener noreferrer">later gameplay footage</a>.
+          <a href="https://www.youtube.com/watch?v=Qf5YnUXmDcs" target="_blank" rel="noopener noreferrer"
+            >earlier recording</a
+          >
+          and
+          <a href="https://www.youtube.com/watch?v=cKFKzhEtm-g" target="_blank" rel="noopener noreferrer"
+            >later gameplay footage</a
+          >.
         </p>
       </section>
       <figure>
         <div id="screens" class="screens">
           <a href="../assets/legion-store-battles.webp"
-            ><img width="720" height="1280"
+            ><img
+              width="720"
+              height="1280"
               loading="lazy"
               src="../assets/legion-store-battles.webp"
               alt="Troops facing enemies" /></a
           ><a href="../assets/legion-store-merge.webp"
-            ><img width="720" height="1280" loading="lazy" src="../assets/legion-store-merge.webp" alt="Merging troops" /></a
+            ><img
+              width="720"
+              height="1280"
+              loading="lazy"
+              src="../assets/legion-store-merge.webp"
+              alt="Merging troops" /></a
           ><a href="../assets/legion-store-heroes.webp"
-            ><img width="720" height="1280" loading="lazy" src="../assets/legion-store-heroes.webp" alt="Hero roster" /></a
+            ><img
+              width="720"
+              height="1280"
+              loading="lazy"
+              src="../assets/legion-store-heroes.webp"
+              alt="Hero roster" /></a
           ><a href="../assets/legion-store-progression.webp"
-            ><img width="720" height="1280"
+            ><img
+              width="720"
+              height="1280"
               loading="lazy"
               src="../assets/legion-store-progression.webp"
               alt="Battle progression" /></a
           ><a href="../assets/legion-store-challenge.webp"
-            ><img width="720" height="1280" loading="lazy" src="../assets/legion-store-challenge.webp" alt="Boss battle"
+            ><img
+              width="720"
+              height="1280"
+              loading="lazy"
+              src="../assets/legion-store-challenge.webp"
+              alt="Boss battle"
           /></a>
         </div>
         <figcaption>
           Current
-          <a href="https://play.google.com/store/apps/details?id=com.fun.cozy.brain&amp;hl=en_SG"
-             target="_blank" rel="noopener noreferrer">Google Play images</a
+          <a
+            href="https://play.google.com/store/apps/details?id=com.fun.cozy.brain&amp;hl=en_SG"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Google Play images</a
           >. Some features differ from the builds I worked on.
         </figcaption>
       </figure>
@@ -155,7 +237,10 @@
         >
       </p>
 
-      <nav class="next" aria-label="Case studies"><a rel="prev" href="ffbe-global.html">← FFBE Global</a><a href="../index.html#work">All projects</a><a href="my-food-factory.html">My Food Factory →</a>
+      <nav class="next" aria-label="Case studies">
+        <a rel="prev" href="ffbe-global.html">← FFBE Global</a
+        ><a href="../index.html#work">All projects</a
+        ><a href="my-food-factory.html">My Food Factory →</a>
       </nav>
     </main>
     <footer id="contact">
@@ -163,8 +248,11 @@
         <div class="foot">
           <h2>Get in touch</h2>
           <a href="mailto:ahh_hoe@hotmail.com">ahh_hoe@hotmail.com</a
-          ><a href="https://www.linkedin.com/in/kohcheehoe" target="_blank" rel="noopener noreferrer">LinkedIn ↗︎</a
-          ><a href="../Koh_Chee_Hoe_Game_Designer_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗︎</a>
+          ><a href="https://www.linkedin.com/in/kohcheehoe" target="_blank" rel="noopener noreferrer"
+            >LinkedIn ↗︎</a
+          ><a href="../Koh_Chee_Hoe_Game_Designer_Resume.pdf" target="_blank" rel="noopener noreferrer"
+            >Résumé ↗︎</a
+          >
         </div>
         <div class="rights">
           <span>© <span data-year>2026</span> Koh Chee Hoe</span

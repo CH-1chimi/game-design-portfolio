@@ -6,13 +6,13 @@
     <title>Final Fantasy Brave Exvius Global | Koh Chee Hoe</title>
     <meta
       name="description"
-      content="How I adapted unit stats, checked combat behaviour and coordinated recurring Global releases at gumi Asia."
+      content="Implementing Runda and Flaring Aether Rain for Global, and building Excel tools to search unit data across workbooks."
     />
     <meta name="theme-color" content="#fff9ed" />
     <meta property="og:title" content="Final Fantasy Brave Exvius Global | Koh Chee Hoe" />
     <meta
       property="og:description"
-      content="How I adapted unit stats, checked combat behaviour and coordinated recurring Global releases at gumi Asia."
+      content="Implementing Runda and Flaring Aether Rain for Global, and building Excel tools to search unit data across workbooks."
     />
     <meta property="og:type" content="website" />
     <meta
@@ -21,7 +21,7 @@
     />
     <meta
       property="og:image"
-      content="https://ch-1chimi.github.io/game-design-portfolio/assets/legion-attack-gameplay.jpg"
+      content="https://ch-1chimi.github.io/game-design-portfolio/assets/ffbe-in-game-credits-original.jpg"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="../assets/favicon.svg" />
@@ -38,63 +38,142 @@
         <nav aria-label="Main">
           <a href="../index.html#work">Work</a><a href="../index.html#tools">Tools</a
           ><a href="../index.html#career">Experience</a><a href="#contact">Contact</a
-          ><a class="resume" href="../Koh_Chee_Hoe_Game_Designer_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗︎</a>
+          ><a
+            class="resume"
+            href="../Koh_Chee_Hoe_Game_Designer_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Résumé ↗︎</a
+          >
         </nav>
       </div>
     </header>
     <main id="main" class="story wrap">
       <a class="back" href="../index.html#work">← Selected work</a>
 
-      <p class="role">gumi Asia · Game Designer · 2020–2024</p>
+      <p class="role">gumi Asia · Game Designer · Oct 2020 – Jul 2024</p>
       <h1>Final Fantasy Brave Exvius Global</h1>
       <p class="lead">
-        I designed and balanced playable units for Global. For most units shown here, my job was to bring
-        an existing Japanese unit into a slightly different combat system.
+        I adapted units from the Japanese version for Global, configured abilities in SQL and checked
+        their behaviour in the game. I also built Excel tools to find unit information across separate
+        spreadsheets.
       </p>
-      <div class="split">
-        <div>
-          <h2>What carries over?</h2>
-          <p>
-            I started with the Japanese stats and skill specifications. Where the two versions differed,
-            I adjusted values for Global, configured the data and checked how the unit actually behaved
-            in the build.
-          </p>
-          <p>
-            A stat comparison alone can miss a change in how many turns a fight takes. Here’s a simple
-            way to see why.
-          </p>
-        </div>
-        <figure>
-          <div class="party">
-            <img width="96" height="88" src="../assets/lasswell_nv.webp" alt="Lasswell" /><img width="100" height="90"
-              src="../assets/rain_neo_vision_nv.webp"
-              alt="Rain"
-            /><img width="105" height="96" src="../assets/summer_sniper_physalis_nv.webp" alt="Summer Sniper Physalis" />
+      <nav class="fflinks" aria-label="On this page">
+        <a href="#runda">Runda ↓</a><a href="#rain">Flaring Aether Rain ↓</a
+        ><a href="#lookup">Excel tools ↓</a><a href="#credits">Staff credit ↓</a>
+      </nav>
+      <section id="runda">
+        <div class="unit-title">
+          <img src="../assets/runda.webp" width="49" height="45" alt="" />
+          <div>
+            <small>Runda · Ability upgrades</small>
+            <h2>Keeping a chain intact after an upgrade</h2>
           </div>
-          <figcaption>
-            Lasswell, Rain and Summer Sniper Physalis ·
-            <a href="https://www.youtube.com/watch?v=ODoG_cva0Fk" target="_blank" rel="noopener noreferrer">Official Neo Visions guide ↗︎</a>
-          </figcaption>
+        </div>
+        <p>
+          In FFBE, players time attacks from different units so their hits form a chain. A stronger skill
+          can be less useful if its hits land at different times and break a familiar pairing.
+        </p>
+        <p>
+          I worked on the upgrade levels of Runda’s laser attack. The effect values changed across
+          levels, while the damage timing and chain family stayed the same. That let the upgraded attack
+          fit the same sequence of hits.
+        </p>
+        <figure class="rhythm">
+          <figcaption>Hit timing across upgrades · Schematic example with fictional timings</figcaption>
+          <div><strong>Base attack</strong><span></span></div>
+          <div><strong>Upgraded</strong><span></span></div>
+          <div><strong>Partner</strong><span></span></div>
         </figure>
-      </div>
-      <section class="lab" id="hits">
-        <small>Independent example · Fictional combat values</small>
-        <h2>When does one point of damage matter?</h2>
         <p>
-          Take a 1,000 HP enemy and one attack per turn. At 249 damage, four hits leave 4 HP. Try raising
-          the damage by one.
+          Read each row from left to right. The partner’s hits fall between Runda’s hits. The alignment
+          of the first two rows is what matters here. A damage total alone wouldn’t show a timing change.
         </p>
-        <label
-          >Damage per hit <output id="damage">249</output
-          ><input id="attack" type="range" min="220" max="280" value="249"
-        /></label>
-        <div class="health" aria-hidden="true"></div>
-        <p id="hitsResult" role="status"></p>
+      </section>
+      <section id="rain">
+        <small>Flaring Aether Rain · Ability progression</small>
+        <h2>When does a skill become available?</h2>
         <p>
-          This illustrates a check I’d use when adapting a kit. The example uses flat damage and no
-          skills or mitigation.
-          <a href="../tools/universal-combat-lab.html">Explore more formulas in Combat Lab →</a>
+          For Flaring Aether Rain, I worked on the Global implementation of
+          <strong>Strength of Will</strong> and <strong>Grace of Will</strong>. Their behaviour depended
+          on how the unit learnt the ability, which effects it activated and how often the player could
+          use it.
         </p>
+        <dl class="impl">
+          <dt>Unlock</dt>
+          <dd>
+            I configured where Strength of Will entered Rain’s progression and how it linked to Grace of
+            Will.
+          </dd>
+          <dt>Usage</dt>
+          <dd>
+            Grace of Will had a limited number of uses. Its effect and the rules for spending a use were
+            configured separately.
+          </dd>
+          <dt>Player-facing text</dt>
+          <dd>
+            I worked on the ability descriptions alongside the combat data. The player needs to recognise
+            which skill is available and what it does.
+          </dd>
+        </dl>
+        <p>
+          My check for a skill like this starts before the unlock. Can the player access it too early?
+          Once it appears, does it spend a use when expected, and what happens when the last use is gone?
+        </p>
+      </section>
+      <section id="lookup">
+        <small>Design tools · Excel and Google Sheets</small>
+        <h2>Looking up a unit across spreadsheets</h2>
+        <p>
+          Unit information was spread across Google Sheets and Excel workbooks. Looking up a skill meant
+          knowing which sheet held the right unit. I built tools in Excel to parse the unit data from
+          those files and make it searchable.
+        </p>
+        <div class="findUnits">
+          <h3>Search my implementation notes</h3>
+          <p>
+            This browser example searches short summaries of my work. The original Excel tools and studio
+            spreadsheets stay private.
+          </p>
+          <label for="find">Unit or mechanic</label>
+          <input
+            id="find"
+            type="search"
+            placeholder="Try ‘chain’, ‘magic’ or ‘Rain’"
+            autocomplete="off"
+          />
+          <p id="found" role="status"></p>
+          <dl class="impl" id="notes">
+            <div>
+              <dt>Runda</dt>
+              <dd>Ability upgrades, damage timing and chain family assignments for the laser attack.</dd>
+            </div>
+            <div>
+              <dt>Flaring Aether Rain</dt>
+              <dd>
+                Skill unlocks, limited uses and descriptions for Strength of Will and Grace of Will.
+              </dd>
+            </div>
+            <div>
+              <dt>Neo Vision Lasswell</dt>
+              <dd>
+                Limit Burst configuration, its associated movie and Vision Card activation conditions.
+              </dd>
+            </div>
+            <div>
+              <dt>Summer Sniper Physalis</dt>
+              <dd>Ability upgrade data and chain family assignments in the summer unit batch.</dd>
+            </div>
+            <div>
+              <dt>Lehftia</dt>
+              <dd>Magic configuration and Vision Card ability conditions.</dd>
+            </div>
+            <div>
+              <dt>Haveh</dt>
+              <dd>Equipment configuration, including the range of variation in weapon damage.</dd>
+            </div>
+          </dl>
+        </div>
       </section>
       <div class="split">
         <div>
@@ -109,7 +188,11 @@
         <figure id="credits">
           <a
             href="https://github.com/CH-1chimi/game-design-portfolio/blob/main/assets/ffbe-in-game-credits-original.jpg"
-             target="_blank" rel="noopener noreferrer"><img width="558" height="430"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><img
+              width="558"
+              height="430"
               loading="lazy"
               src="../assets/ffbe-game-designer-credits-crop.jpg"
               alt="Koh Chee Hoe listed as Game Designer in the FFBE Global staff roll"
@@ -118,30 +201,47 @@
         </figure>
       </div>
       <section id="unit-gallery">
-        <h2>Selected unit references</h2>
+        <h2>Unit references</h2>
         <p>
-          These are public references for units I worked with. My contribution varied by unit and
-          included adaptation and validation. The first three links show the Japanese versions.
+          The first three links show the Japanese versions. My role varied by unit and included
+          adaptation, configuration and release checks.
+        </p>
+        <p>
+          <a href="https://www.youtube.com/watch?v=ODoG_cva0Fk" target="_blank" rel="noopener noreferrer"
+            >Official Neo Visions guide ↗︎</a
+          >
         </p>
         <div class="gallery">
-          <a href="https://exvius.fandom.com/wiki/Runda/JP"
-             target="_blank" rel="noopener noreferrer"><img width="49" height="45" loading="lazy" src="../assets/runda.webp" alt="" />Runda</a
-          ><a href="https://exvius.fandom.com/wiki/Lehftia/JP"
-             target="_blank" rel="noopener noreferrer"><img width="67" height="74" loading="lazy" src="../assets/lehftia.webp" alt="" />Lehftia</a
-          ><a href="https://exvius.fandom.com/wiki/Haveh/JP"
-             target="_blank" rel="noopener noreferrer"><img width="90" height="79" loading="lazy" src="../assets/haveh.webp" alt="" />Haveh</a
-          ><a href="https://exvius.fandom.com/wiki/Summer_Sniper_Physalis"
-             target="_blank" rel="noopener noreferrer"><img width="105" height="96" loading="lazy" src="../assets/summer_sniper_physalis_nv.webp" alt="" />Summer Sniper
-            Physalis</a
-          ><a href="https://exvius.fandom.com/wiki/Lasswell_-Neo_Vision-"
-             target="_blank" rel="noopener noreferrer"><img width="96" height="88" loading="lazy" src="../assets/lasswell_nv.webp" alt="" />Neo Vision Lasswell</a
-          ><a href="https://exvius.fandom.com/wiki/Rain_-Neo_Vision-"
-             target="_blank" rel="noopener noreferrer"><img width="100" height="90" loading="lazy" src="../assets/rain_neo_vision_nv.webp" alt="" />Neo Vision Rain</a
+          <a href="https://exvius.fandom.com/wiki/Runda/JP" target="_blank" rel="noopener noreferrer"
+            ><img width="49" height="45" loading="lazy" src="../assets/runda.webp" alt="" />Runda</a
+          ><a href="https://exvius.fandom.com/wiki/Lehftia/JP" target="_blank" rel="noopener noreferrer"
+            ><img width="67" height="74" loading="lazy" src="../assets/lehftia.webp" alt="" />Lehftia</a
+          ><a href="https://exvius.fandom.com/wiki/Haveh/JP" target="_blank" rel="noopener noreferrer"
+            ><img width="90" height="79" loading="lazy" src="../assets/haveh.webp" alt="" />Haveh</a
+          ><a
+            href="https://exvius.fandom.com/wiki/Summer_Sniper_Physalis"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><img
+              width="105"
+              height="96"
+              loading="lazy"
+              src="../assets/summer_sniper_physalis_nv.webp"
+              alt=""
+            />Summer Sniper Physalis</a
+          ><a
+            href="https://exvius.fandom.com/wiki/Lasswell_-Neo_Vision-"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><img width="96" height="88" loading="lazy" src="../assets/lasswell_nv.webp" alt="" />Neo
+            Vision Lasswell</a
           >
         </div>
       </section>
 
-      <nav class="next" aria-label="Case studies"><a rel="prev" href="rapid-prototyping.html">← Cooking game prototype</a><a href="../index.html#work">All projects</a><a href="legion-attack.html">Legion Attack! →</a>
+      <nav class="next" aria-label="Case studies">
+        <a rel="prev" href="rapid-prototyping.html">← Cooking game prototype</a
+        ><a href="../index.html#work">All projects</a><a href="legion-attack.html">Legion Attack! →</a>
       </nav>
     </main>
     <footer id="contact">
@@ -149,8 +249,11 @@
         <div class="foot">
           <h2>Get in touch</h2>
           <a href="mailto:ahh_hoe@hotmail.com">ahh_hoe@hotmail.com</a
-          ><a href="https://www.linkedin.com/in/kohcheehoe" target="_blank" rel="noopener noreferrer">LinkedIn ↗︎</a
-          ><a href="../Koh_Chee_Hoe_Game_Designer_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗︎</a>
+          ><a href="https://www.linkedin.com/in/kohcheehoe" target="_blank" rel="noopener noreferrer"
+            >LinkedIn ↗︎</a
+          ><a href="../Koh_Chee_Hoe_Game_Designer_Resume.pdf" target="_blank" rel="noopener noreferrer"
+            >Résumé ↗︎</a
+          >
         </div>
         <div class="rights">
           <span>© <span data-year>2026</span> Koh Chee Hoe</span

@@ -1,6 +1,6 @@
 // A small, responsive pixel landscape. All drawing stays on the integer grid.
 const canvas = document.querySelector("#sky");
-document.querySelectorAll("[data-year]").forEach(el=>el.textContent=new Date().getFullYear());
+document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 if (canvas?.getContext("2d") && document.querySelector("#time")) {
   const toggle = document.querySelector("#time");
   const ctx = canvas.getContext("2d");
@@ -149,7 +149,7 @@ if (canvas?.getContext("2d") && document.querySelector("#time")) {
       rect(x + 2, y, 2, 1, stone);
     }
     if (!mobile) {
-      let haze = ctx.createLinearGradient(w * (canvas.clientWidth < 1100 ? 0.49 : 0.40), 0, w * 0.64, 0);
+      let haze = ctx.createLinearGradient(w * (canvas.clientWidth < 1100 ? 0.49 : 0.4), 0, w * 0.64, 0);
       haze.addColorStop(0, sky);
       haze.addColorStop(1, sky + "00");
       rect(0, 0, w, h, haze);
@@ -224,7 +224,10 @@ if (canvas?.getContext("2d") && document.querySelector("#time")) {
     rect(cx - 17 * k, floor - 9 * k, 4 * k, k, "#ff8545");
   }
   if ("ResizeObserver" in window) new ResizeObserver(paint).observe(canvas);
-  else { paint(); window.addEventListener('resize',paint); }
+  else {
+    paint();
+    window.addEventListener("resize", paint);
+  }
   toggle.hidden = false;
   toggle.onclick = () => {
     night = !night;
@@ -232,10 +235,14 @@ if (canvas?.getContext("2d") && document.querySelector("#time")) {
     toggle.textContent = night ? "☀" : "☾";
     toggle.title = "Switch landscape to " + (night ? "day" : "night");
     toggle.setAttribute("aria-label", toggle.title);
-    try {localStorage.setItem("folio-night",String(night));} catch {}
+    try {
+      localStorage.setItem("folio-night", String(night));
+    } catch {}
     paint();
   };
-  try { if(localStorage.getItem("folio-night")==="true") toggle.click(); } catch {}
+  try {
+    if (localStorage.getItem("folio-night") === "true") toggle.click();
+  } catch {}
 }
 
 // Preserve inbound links from the earlier homepage gallery.
@@ -379,4 +386,24 @@ if (factory) {
     play();
   };
   play();
+}
+
+const searchNotes = document.querySelector("#find");
+if (searchNotes) {
+  const rows = [...document.querySelectorAll("#notes > div")];
+  function filterUnits() {
+    const terms = searchNotes.value.toLowerCase().trim().split(/\s+/);
+    let count = 0;
+    for (const row of rows) {
+      const text = row.textContent;
+      const content = text.toLowerCase();
+      row.hidden = !terms.every((word) => content.includes(word));
+      if (!row.hidden) count++;
+    }
+    document.querySelector("#found").textContent = count
+      ? count + " of " + rows.length + " units shown"
+      : "No matches. Try a unit name or clear the search.";
+  }
+  searchNotes.addEventListener("input", filterUnits);
+  filterUnits();
 }

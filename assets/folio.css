@@ -830,31 +830,289 @@ figcaption {
     font-size: 37px;
   }
 }
-.cover,.party img,.screens img,#credits img {height:auto}
-.role span{color:#704a99}
-.night .role span{color:#d9c4ff}
-#prototyping>div{flex:0 0 25%}
-#prototyping h3{margin-top:4px}
-#prototyping span{max-width:55ch}
-#career em,.links span {display:block;font:400 15px/1.5 DM,sans-serif;color:var(--muted);margin-top:5px}
-#career .row>span{color:var(--ink);font-weight:700}
-#tools .links{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-#tools .links a{text-decoration:none}
-#tools .links a:hover{text-decoration:underline}
-#tools .mini small{color:#e4dafa;margin-top:.5em;display:block}
-.trials{margin:22px 0}
-.trials table{margin-top:8px;width:100%;table-layout:fixed;text-align:left;border-collapse:collapse}
-.trials td,.trials th{padding:9px 5px;border-bottom:1px solid #b7abca;overflow-wrap:anywhere}
-.trials th{color:#50299e}
-.trials td{background:#ffffff70}
-:target{scroll-margin-top:16px}
-@media(max-width:960px){#tools .links{grid-template-columns:1fr 1fr}#prototyping>div{flex:auto}#prototyping span{max-width:100%}}
-@media(max-width:560px){#tools .links{grid-template-columns:1fr}.trials table{font-size:14px}.copy .role{font-size:15px}.copy .role span{padding:0}.mini svg{overflow:visible}}
-@media(prefers-reduced-motion:reduce){.primary:hover{transform:none}}
-@media print{
-header,footer,.next,#time,canvas,.actions,.options,.back,.skip{display:none!important}
-body,.night .copy,.night .role,.mini,#tools,.lab{background:white!important;color:black!important}
-.wrap{width:100%}.copy{padding:0;max-width:100%}.block{padding:16px 0}
-figure,.row,.works a,.lab{break-inside:avoid}h1,h2,h3{break-after:avoid}
-.mini svg,.mini small,.mini b{display:none!important}
+.cover,
+.party img,
+.screens img,
+#credits img {
+  height: auto;
+}
+.role span {
+  color: #704a99;
+}
+.night .role span {
+  color: #d9c4ff;
+}
+#prototyping > div {
+  flex: 0 0 25%;
+}
+#prototyping h3 {
+  margin-top: 4px;
+}
+#prototyping span {
+  max-width: 55ch;
+}
+#career em,
+.links span {
+  display: block;
+  font:
+    400 15px/1.5 DM,
+    sans-serif;
+  color: var(--muted);
+  margin-top: 5px;
+}
+#career .row > span {
+  color: var(--ink);
+  font-weight: 700;
+}
+#tools .links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+#tools .links a {
+  text-decoration: none;
+}
+#tools .links a:hover {
+  text-decoration: underline;
+}
+#tools .mini small {
+  color: #e4dafa;
+  margin-top: 0.5em;
+  display: block;
+}
+.trials {
+  margin: 22px 0;
+}
+.trials table {
+  margin-top: 8px;
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+  border-collapse: collapse;
+}
+.trials td,
+.trials th {
+  padding: 9px 5px;
+  border-bottom: 1px solid #b7abca;
+  overflow-wrap: anywhere;
+}
+.trials th {
+  color: #50299e;
+}
+.trials td {
+  background: #ffffff70;
+}
+:target {
+  scroll-margin-top: 16px;
+}
+@media (max-width: 960px) {
+  #tools .links {
+    grid-template-columns: 1fr 1fr;
+  }
+  #prototyping > div {
+    flex: auto;
+  }
+  #prototyping span {
+    max-width: 100%;
+  }
+}
+@media (max-width: 560px) {
+  #tools .links {
+    grid-template-columns: 1fr;
+  }
+  .trials table {
+    font-size: 14px;
+  }
+  .copy .role {
+    font-size: 15px;
+  }
+  .copy .role span {
+    padding: 0;
+  }
+  .mini svg {
+    overflow: visible;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .primary:hover {
+    transform: none;
+  }
+}
+@media print {
+  header,
+  footer,
+  .next,
+  #time,
+  canvas,
+  .actions,
+  .options,
+  .back,
+  .skip {
+    display: none !important;
+  }
+  body,
+  .night .copy,
+  .night .role,
+  .mini,
+  #tools,
+  .lab {
+    background: white !important;
+    color: black !important;
+  }
+  .wrap {
+    width: 100%;
+  }
+  .copy {
+    padding: 0;
+    max-width: 100%;
+  }
+  .block {
+    padding: 16px 0;
+  }
+  figure,
+  .row,
+  .works a,
+  .lab {
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  .mini svg,
+  .mini small,
+  .mini b {
+    display: none !important;
+  }
+}
+.fflinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+}
+.unit-title {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.unit-title img {
+  image-rendering: pixelated;
+  width: 102px;
+  height: auto;
+}
+.unit-title h2 {
+  margin: 4px 0;
+}
+.rhythm {
+  background: #271e42;
+  padding: 22px 26px 30px;
+  margin: 24px 0;
+  border-radius: 5px;
+}
+.rhythm figcaption {
+  margin: 0 0 18px;
+  color: #eee8ff;
+}
+.rhythm div {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: white;
+  margin-top: 10px;
+}
+.rhythm strong {
+  font-size: 15px;
+  min-width: 95px;
+}
+.rhythm span {
+  flex: 1;
+  height: 21px;
+  background:
+    linear-gradient(90deg, transparent 18%, #c7b2ff 18% 32%, transparent 32%) 0 0 / 20% 100%,
+    linear-gradient(#625383, #625383) center/100% 1px no-repeat;
+}
+.rhythm div:last-child span {
+  background-image:
+    linear-gradient(90deg, transparent 68%, #ffbd76 68% 82%, transparent 82%),
+    linear-gradient(#625383, #625383);
+}
+.impl {
+  margin: 20px 0;
+  display: grid;
+  grid-template-columns: 27% 1fr;
+}
+.impl div:not([hidden]) {
+  display: contents;
+}
+.impl dt,
+.impl dd {
+  border-top: 1px solid #d2c9de;
+  padding: 14px 0;
+  margin: 0;
+}
+.impl dt {
+  font-weight: 700;
+  padding-right: 14px;
+  color: #503384;
+}
+.findUnits {
+  background: #f0ebfa;
+  border-left: 4px solid var(--plum);
+  padding: clamp(16px, 4vw, 36px);
+  margin-top: 26px;
+}
+.findUnits p {
+  margin: 10px 0 17px;
+}
+.findUnits label {
+  display: block;
+  font-weight: 700;
+}
+.findUnits input {
+  width: 100%;
+  font: inherit;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #887b9e;
+  border-radius: 3px;
+  padding: 10px 12px;
+  margin-top: 6px;
+}
+.findUnits #found {
+  font-size: 15px;
+  margin-bottom: 0;
+}
+@media (max-width: 640px) {
+  .unit-title {
+    gap: 12px;
+  }
+  .unit-title img {
+    width: 62px;
+  }
+  .rhythm {
+    padding: 14px;
+  }
+  .rhythm strong {
+    min-width: 75px;
+    font-size: 14px;
+  }
+  .rhythm div {
+    gap: 6px;
+  }
+  .impl {
+    display: block;
+  }
+  .impl dt {
+    padding-bottom: 0;
+  }
+  .impl dd {
+    border-top: none;
+    padding-top: 3px;
+  }
+  .fflinks {
+    font-size: 15px;
+    gap: 10px 16px;
+  }
 }
