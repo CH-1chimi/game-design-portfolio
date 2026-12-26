@@ -830,3 +830,31 @@ figcaption {
     font-size: 37px;
   }
 }
+.cover,.party img,.screens img,#credits img {height:auto}
+.role span{color:#704a99}
+.night .role span{color:#d9c4ff}
+#prototyping>div{flex:0 0 25%}
+#prototyping h3{margin-top:4px}
+#prototyping span{max-width:55ch}
+#career em,.links span {display:block;font:400 15px/1.5 DM,sans-serif;color:var(--muted);margin-top:5px}
+#career .row>span{color:var(--ink);font-weight:700}
+#tools .links{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+#tools .links a{text-decoration:none}
+#tools .links a:hover{text-decoration:underline}
+#tools .mini small{color:#e4dafa;margin-top:.5em;display:block}
+.trials{margin:22px 0}
+.trials table{margin-top:8px;width:100%;table-layout:fixed;text-align:left;border-collapse:collapse}
+.trials td,.trials th{padding:9px 5px;border-bottom:1px solid #b7abca;overflow-wrap:anywhere}
+.trials th{color:#50299e}
+.trials td{background:#ffffff70}
+:target{scroll-margin-top:16px}
+@media(max-width:960px){#tools .links{grid-template-columns:1fr 1fr}#prototyping>div{flex:auto}#prototyping span{max-width:100%}}
+@media(max-width:560px){#tools .links{grid-template-columns:1fr}.trials table{font-size:14px}.copy .role{font-size:15px}.copy .role span{padding:0}.mini svg{overflow:visible}}
+@media(prefers-reduced-motion:reduce){.primary:hover{transform:none}}
+@media print{
+header,footer,.next,#time,canvas,.actions,.options,.back,.skip{display:none!important}
+body,.night .copy,.night .role,.mini,#tools,.lab{background:white!important;color:black!important}
+.wrap{width:100%}.copy{padding:0;max-width:100%}.block{padding:16px 0}
+figure,.row,.works a,.lab{break-inside:avoid}h1,h2,h3{break-after:avoid}
+.mini svg,.mini small,.mini b{display:none!important}
+}

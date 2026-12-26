@@ -1,6 +1,7 @@
 // A small, responsive pixel landscape. All drawing stays on the integer grid.
 const canvas = document.querySelector("#sky");
-if (canvas) {
+document.querySelectorAll("[data-year]").forEach(el=>el.textContent=new Date().getFullYear());
+if (canvas?.getContext("2d") && document.querySelector("#time")) {
   const toggle = document.querySelector("#time");
   const ctx = canvas.getContext("2d");
   let night = false;
@@ -222,7 +223,8 @@ if (canvas) {
     rect(cx - 14 * k, floor - 8 * k, 7 * k, k, "#e53f49");
     rect(cx - 17 * k, floor - 9 * k, 4 * k, k, "#ff8545");
   }
-  new ResizeObserver(paint).observe(canvas);
+  if ("ResizeObserver" in window) new ResizeObserver(paint).observe(canvas);
+  else { paint(); window.addEventListener('resize',paint); }
   toggle.hidden = false;
   toggle.onclick = () => {
     night = !night;
@@ -230,8 +232,10 @@ if (canvas) {
     toggle.textContent = night ? "☀" : "☾";
     toggle.title = "Switch landscape to " + (night ? "day" : "night");
     toggle.setAttribute("aria-label", toggle.title);
+    try {localStorage.setItem("folio-night",String(night));} catch {}
     paint();
   };
+  try { if(localStorage.getItem("folio-night")==="true") toggle.click(); } catch {}
 }
 
 // Preserve inbound links from the earlier homepage gallery.

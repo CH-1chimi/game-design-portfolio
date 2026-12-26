@@ -439,21 +439,20 @@
           margin-bottom: 6px;
         }
       }
-    </style>
+    #example,#spike{scroll-margin-top:135px} </style>
   </head>
   <body>
     <main>
       <div class="top">
-        <a href="../index.html#tools">← Portfolio / Tools</a
-        ><small>Independent sample model · fictional data</small>
+        <a href="../index.html#tools">← Portfolio tools</a> <a href="../cases/legion-attack.html">Legion Attack! →</a><small>Independent sample model · fictional data</small>
       </div>
       <h1>Progression Balancing Workspace</h1>
-      <div class="guided">
+      <div class="guided" id="example">
         <p>
           Can you keep every fight within 14 seconds? Compare upgrade costs against a 12% baseline. Each
           preset resets the other assumptions.
         </p>
-        <div class="presets" role="group" aria-label="Cost inflation scenarios">
+        <div id="spike" class="presets" role="group" aria-label="Cost inflation scenarios">
           <button id="guide" data-inflation="20">20% · Find the problem</button>
           <button data-inflation="16">16% · Check stage 59</button>
           <button data-inflation="15">15% · Test a fix</button>
@@ -546,7 +545,7 @@
               import or a full squad simulation.
             </p>
             <div id="handoff"></div>
-            <a href="universal-combat-lab.html">Open Universal Combat Lab ↗</a>
+            <a href="universal-combat-lab.html">Open Universal Combat Lab →</a>
           </details>
         </div>
       </div>
@@ -567,7 +566,7 @@
           means estimated HP is insufficient. This is a deterministic approximation with no movement,
           targeting, RNG, mitigation, skill timing or combat playback. Rewards are credited on schedule
           regardless of outcomes so designers can inspect planned progression even after a flagged stage;
-          this is not a prediction of player behavior or win rate.
+          this is not a prediction of player behaviour or win rate.
         </p>
         <p>
           All figures and scenarios are fictional, unrelated to production game data. The separate public
@@ -785,7 +784,7 @@
       const presets = Array.from(document.querySelectorAll("[data-inflation]"));
       const lessons = {
         20: "The team first misses the target at stage 55. By stage 60 it has bought four fewer upgrades. Keep enemy HP fixed and try 16%.",
-        16: "Stage 59 takes 14.22s. The next upgrade arrives one stage too late. Move to stage 60 and the problem disappears.",
+        16: "Stage 59 takes 14.22s. The next upgrade arrives one stage too late. Stage 60 takes 13.94s, just inside the 14s limit.",
         15: "The 14th upgrade arrives at stage 57. All 60 stages meet the target. Stage 60 looks identical to the 16% run.",
       };
       function choose(pct) {
@@ -869,7 +868,8 @@
           e.target.value = "";
         }
       });
-      choose(location.hash === "#spike" ? 16 : 20);
+      function loadPreset(){choose(location.hash === "#spike" ? 16 : 20);}
+      window.addEventListener("hashchange",loadPreset);loadPreset();
     </script>
   </body>
 </html>
