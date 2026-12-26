@@ -38,7 +38,13 @@
         <nav aria-label="Main">
           <a href="../index.html#work">Work</a><a href="../index.html#tools">Tools</a
           ><a href="../index.html#career">Experience</a><a href="#contact">Contact</a
-          ><a class="resume" href="../Koh_Chee_Hoe_Game_Designer_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗︎</a>
+          ><a
+            class="resume"
+            href="../Koh_Chee_Hoe_Game_Designer_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Résumé ↗︎</a
+          >
         </nav>
       </div>
     </header>
@@ -63,21 +69,45 @@
         <small>Illustrative design exercise · Fictional stage</small>
         <h2>Is the stage too fast, or is the next order hard to read?</h2>
         <p>
-          Imagine a player who keeps missing the third order. Adding time could help them finish, but it
-          would tell me little about why they missed it.
-        </p><figure class="trials"><figcaption>Two tests for a missed third order</figcaption><table><thead><tr><th>Change</th><th>Keep fixed</th><th>Watch for</th></tr></thead><tbody><tr><td>Order cue</td><td>Timer</td><td>Wrong starts</td></tr><tr><td>Time limit</td><td>Order cue</td><td>Unfinished orders</td></tr></tbody></table></figure>
+          You see a player miss the third order. They finish the second quickly, then spend several
+          seconds looking around before starting the wrong dish. Which change would you test first?
+        </p>
+        <div id="trial" class="options" role="group" aria-label="Choose a test">
+          <button type="button" data-test="cue" aria-pressed="false">Highlight the order</button>
+          <button type="button" data-test="time" aria-pressed="false">Extend the timer</button>
+        </div>
+        <p id="diagnosis" role="status">Pick a change to see what the test could tell you.</p>
+        <figure class="trials">
+          <figcaption>Two tests for a missed third order</figcaption>
+          <table>
+            <thead>
+              <tr>
+                <th>Change</th>
+                <th>Keep fixed</th>
+                <th>Watch for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Order cue</td>
+                <td>Timer</td>
+                <td>Wrong starts</td>
+              </tr>
+              <tr>
+                <td>Time limit</td>
+                <td>Order cue</td>
+                <td>Unfinished orders</td>
+              </tr>
+            </tbody>
+          </table>
+        </figure>
         <p>
-          <strong>First test.</strong> Keep the orders and timer fixed. Ask the artist to make the next
-          order easier to spot and the programmer to record when the player starts it. I’d compare the
-          delay between orders and the number of wrong starts.
+          I’d ask the artist to vary the cue and the programmer to record when each order starts. I’d
+          compare wrong starts and the delay between orders before changing the stage difficulty.
         </p>
         <p>
-          <strong>Second test.</strong> If players pick the right order straight away and still run out
-          of time, I’d change the time allowance while keeping the original presentation.
-        </p>
-        <p>
-          I’d use these tests to choose between changing the interface and retuning the stage. The stage
-          and proposed tests are hypothetical.
+          This exercise illustrates how I’d plan a test. The observation and proposed variants are
+          fictional.
         </p>
       </section>
       <section>
@@ -90,7 +120,9 @@
         <a href="../tools/balance-workspace.html#spike">Explore a stage difficulty spike →</a>
       </section>
 
-      <nav class="next" aria-label="Case studies"><a rel="prev" href="my-food-factory.html">← My Food Factory</a><a href="../index.html#work">All projects</a><a href="ffbe-global.html">FFBE Global →</a>
+      <nav class="next" aria-label="Case studies">
+        <a rel="prev" href="my-food-factory.html">← My Food Factory</a
+        ><a href="../index.html#work">All projects</a><a href="road-busters.html">Road Busters →</a>
       </nav>
     </main>
     <footer id="contact">
@@ -98,8 +130,11 @@
         <div class="foot">
           <h2>Get in touch</h2>
           <a href="mailto:ahh_hoe@hotmail.com">ahh_hoe@hotmail.com</a
-          ><a href="https://www.linkedin.com/in/kohcheehoe" target="_blank" rel="noopener noreferrer">LinkedIn ↗︎</a
-          ><a href="../Koh_Chee_Hoe_Game_Designer_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↗︎</a>
+          ><a href="https://www.linkedin.com/in/kohcheehoe" target="_blank" rel="noopener noreferrer"
+            >LinkedIn ↗︎</a
+          ><a href="../Koh_Chee_Hoe_Game_Designer_Resume.pdf" target="_blank" rel="noopener noreferrer"
+            >Résumé ↗︎</a
+          >
         </div>
         <div class="rights">
           <span>© <span data-year>2026</span> Koh Chee Hoe</span

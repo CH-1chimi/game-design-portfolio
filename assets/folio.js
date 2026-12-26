@@ -407,3 +407,17 @@ if (searchNotes) {
   searchNotes.addEventListener("input", filterUnits);
   filterUnits();
 }
+
+const trial = document.querySelector("#trial");
+if (trial) {
+  const buttons = trial.querySelectorAll("button");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      buttons.forEach((option) => option.setAttribute("aria-pressed", String(option === button)));
+      document.querySelector("#diagnosis").textContent =
+        button.dataset.test === "cue"
+          ? "I’d start here. The wrong dish suggests the player may have missed the cue. Keep the timer fixed and see whether they start the right dish sooner."
+          : "More time could let the player recover from a wrong start. I’d test this first if they consistently picked the right dish straight away but still ran out of time.";
+    });
+  }
+}
