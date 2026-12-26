@@ -1,3 +1,181 @@
-<!DOCTYPE html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Legion Attack! | Koh Chee Hoe</title>
+    <meta
+      name="description"
+      content="Balancing troop upgrades against enemy growth in Legion Attack! Explore the effect of different resource assumptions."
+    />
+    <meta name="theme-color" content="#fff9ed" />
+    <meta property="og:title" content="Legion Attack! | Koh Chee Hoe" />
+    <meta
+      property="og:description"
+      content="Balancing troop upgrades against enemy growth in Legion Attack! Explore the effect of different resource assumptions."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://ch-1chimi.github.io/game-design-portfolio/cases/legion-attack.html"
+    />
+    <meta
+      property="og:image"
+      content="https://ch-1chimi.github.io/game-design-portfolio/assets/legion-attack-gameplay.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../assets/favicon.svg" />
+    <link rel="stylesheet" href="../assets/folio.css" />
+    <script defer src="../assets/folio.js"></script>
+  </head>
+  <body id="home">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap top">
+        <a class="logo" aria-label="Koh Chee Hoe home" href="../index.html#home"
+          ><img width="33" height="33" src="../assets/favicon.svg" alt="" />KCH</a
+        >
+        <nav aria-label="Main">
+          <a href="../index.html#work">Work</a><a href="../index.html#tools">Tools</a
+          ><a href="../index.html#career">Experience</a><a href="#contact">Contact</a
+          ><a class="resume" download href="../Koh_Chee_Hoe_Game_Designer_Resume.pdf">Résumé ↓</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="story wrap">
+      <a class="back" href="../index.html#work">← Selected work</a>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Legion Attack! | Koh Chee Hoe</title><meta content="One of the stronger retention performers among the mobile games I worked on." name="description"/><link rel="stylesheet" href="../assets/case-v29.css"/></head><body class="case-page"><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="wrap head-inner"><a aria-label="Koh Chee Hoe — home" class="brand" href="../index.html#home">Koh Chee Hoe</a><nav aria-label="Main navigation" class="nav"><a href="../index.html#work">Work</a><a href="../index.html#tools">Tools</a><a href="../index.html#career">Experience</a><a href="../index.html#contact">Contact</a></nav><button aria-controls="mobile-nav" aria-expanded="false" aria-label="Open menu" class="menu-button" type="button"><span></span><span></span><span></span></button></div><nav aria-label="Mobile navigation" class="mobile-nav" hidden="" id="mobile-nav"><a href="../index.html#work">Work</a><a href="../index.html#tools">Tools</a><a href="../index.html#career">Experience</a><a href="../index.html#contact">Contact</a></nav></header><main class="wrap" id="main"><section aria-label="Project introduction" class="case-intro"><a class="back-link" href="../index.html#work">← Back to selected work</a><div class="kicker">Century Games · Game Designer · Mobile game</div><h1>Legion Attack!</h1><p class="lead">A mobile army-building combat game I worked on at Century Games, and one of the stronger retention performers among the mobile projects I worked on.</p><dl class="case-facts"><div><dt>Role</dt><dd>Game Designer, Century Games</dd></div><div><dt>My responsibility</dt><dd>Stage progression economy and combatant stats</dd></div><div><dt>Project outcome</dt><dd>Strong relative retention among projects I worked on</dd></div></dl></section><section aria-label="Official store imagery" class="store-gallery"><h2>Game overview</h2><div class="store-grid" style="--store-cols:5"><figure><img alt="Engage in Epic Battles — Combat encounters and formations (official Google Play promotional image)" decoding="async" height="1280" loading="lazy" src="../assets/legion-store-battles.webp" width="720"/><figcaption>Combat encounters and formations</figcaption></figure><figure><img alt="Merge &amp; Evolve — Troop merging and growth (official Google Play promotional image)" decoding="async" height="1280" loading="lazy" src="../assets/legion-store-merge.webp" width="720"/><figcaption>Troop merging and growth</figcaption></figure><figure><img alt="Collect Mighty Heroes — Hero collection and unit variety (official Google Play promotional image)" decoding="async" height="1280" loading="lazy" src="../assets/legion-store-heroes.webp" width="720"/><figcaption>Hero collection and unit variety</figcaption></figure><figure><img alt="Conquer the Battlefield — Battlefield progression (official Google Play promotional image)" decoding="async" height="1280" loading="lazy" src="../assets/legion-store-progression.webp" width="720"/><figcaption>Battlefield progression</figcaption></figure><figure><img alt="Challenge Your Limits — Combat challenge (official Google Play promotional image)" decoding="async" height="1280" loading="lazy" src="../assets/legion-store-challenge.webp" width="720"/><figcaption>Combat challenge</figcaption></figure></div><p class="label">Official <a href="https://play.google.com/store/apps/details?id=com.fun.cozy.brain&amp;hl=en_SG" rel="noopener noreferrer" target="_blank">Google Play promotional images</a>, supplied by the portfolio owner. Current store imagery; not a claim that every depicted feature was part of the versions I worked on.</p><div class="store-references"><h2>Project references</h2><div class="links"><a href="https://www.youtube.com/watch?v=cKFKzhEtm-g" rel="noopener noreferrer" target="_blank">Watch gameplay</a><a href="https://www.youtube.com/watch?v=Qf5YnUXmDcs" rel="noopener noreferrer" target="_blank">Earlier version</a><a href="https://play.google.com/store/apps/details?id=com.fun.cozy.brain&amp;hl=en_SG" rel="noopener noreferrer" target="_blank">Google Play</a></div></div></section><section class="section"><h2>My contribution</h2><p>I was responsible for the main stage progression economy, including stage, dungeon and boss drops. I also balanced the stats of player troops and heroes, enemies and bosses.</p><h3>The balancing problem: troop growth doubles</h3><p>Troops gain twice their stats at each growth step. That makes troop strength exponential across upgrades, while enemies need to be paced against the rough progression of a player through stages. A change to the expected troop upgrade timing can make a stage too easy or too difficult.</p><h3>The design decision</h3><p>We kept the exponential troop growth and used a linear enemy growth curve, tuning its per-stage increase aggressively to match the expected pace of troop progression.</p><div class="two"><div class="panel"><h3>Troop progression</h3><p>Double stats at each troop growth step. Preserve the existing exponential progression.</p></div><div class="panel"><h3>Enemy progression</h3><p>Use a constant stat increase per stage. Tune the slope against expected player progression.</p></div></div><p>The two curves use different progression axes: troop upgrade steps versus stage number. A linear curve does not track exponential growth indefinitely, so the tuning depends on the expected progression range and upgrade frequency.</p><figure class="case-figure"><h3>Why upgrade timing matters</h3><svg aria-label="Illustrative discrete troop strength curve with jumps at upgrade stages compared to linear enemy scaling." role="img" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg"><g opacity=".4" stroke="#686d69"><path d="M55 55H605M55 105H605M55 155H605M55 205H605M55 255H605"></path></g><path d="M55 30V255H605" fill="none" stroke="#b4b7b4"></path><path d="M55 242H150V228H270V200H395V144H530V32H605" fill="none" stroke="#a5cbb8" stroke-width="4"></path><path d="M55 242L605 56" fill="none" stroke="#d2a574" stroke-width="3"></path><g fill="#b4b7b4" font-size="12"><text text-anchor="middle" x="330" y="286">Stage progression (illustrative)</text><text text-anchor="middle" transform="rotate(-90 15 145)" x="15" y="145">Relative strength</text><text x="154" y="220">Upgrade</text><text x="274" y="192">Upgrade</text><text x="399" y="136">Upgrade</text></g></svg><p style="font-size:13px;margin:8px 0 0"><span style="color:#a5cbb8">■ Troop strength after upgrades</span>   <span style="color:#d2a574">■ Enemy growth</span></p><figcaption>Conceptual example using hypothetical upgrade stages, not production data. Actual troop strength depends on resources, upgrades and RNG; the graph aligns assumed upgrade events to stage progression for comparison.</figcaption></figure><h3>Estimating player strength across stages</h3><p>In the earlier versions, we used spreadsheets and charts to estimate player progression. As AI-assisted development became more capable, we transitioned to a player bot generator that used our economy model to estimate the strength a player could reach at a given stage.</p><p>We could give the generated player more or fewer resources to account for variation in random outcomes. This helped us inspect a range of plausible player strengths rather than balance against a single assumed progression path.</p><div class="two"><div class="panel"><h3>Economy to player strength</h3><p>Use the expected stage economy to estimate player troop progression and generate a representative player profile.</p></div><div class="panel"><h3>Account for RNG</h3><p>Adjust the resource assumptions up or down to examine stronger and weaker progression scenarios before tuning the enemy curve.</p></div></div><p>The generator made it much easier to estimate player strength and tune progression across stages. It was a balancing aid, not a guarantee of actual player behavior or a replacement for gameplay validation.</p><h3>From model to balancing decision</h3><div class="method-flow"><div><strong>01 · Economy</strong><small>Model stage rewards and player resources.</small></div><div><strong>02 · Player bot</strong><small>Estimate the roster and strength reachable at a stage.</small></div><div><strong>03 · Scenarios</strong><small>Compare fewer, expected and greater resources.</small></div><div><strong>04 · Tune</strong><small>Adjust enemy stat growth against plausible player progression.</small></div></div><p>My production responsibility was the stage economy and combatant stats. The generator was a team workflow improvement used to support that balancing work; this case does not claim sole authorship of the generator.</p><p class="label">I worked on both versions shown in the public gameplay recordings. This case describes my balancing responsibilities and approach; no production values or causal effect on retention are claimed.</p></section><section class="section"><h2>Related public balancing example</h2><p>The independent workspace below illustrates a related economy-to-combat pacing problem. It does not reproduce Legion Attack!’s troop doubling or enemy curve.</p><div class="sample"><strong>Public example — not Legion Attack! data</strong><p>In the fictional workspace, increasing upgrade-cost inflation from 12% to 20% pushes the first clear-time warning to stage 55. At stage 60, the estimate rises from 12.7 to 15.4 seconds against the same enemy curve.</p></div><div class="two"><div class="panel"><h3>What to compare</h3><p>Keep encounter targets fixed. Compare available upgrades, unit strength and estimated clear time against the baseline.</p></div><div class="panel"><h3>What to validate next</h3><p>Inspect the first flagged stage, test the effect of income and roster changes, then check whether the model assumptions match actual gameplay in a real project.</p></div></div><p style="margin-top:20px"><a class="btn primary" href="../tools/balance-workspace.html">Try the public balancing example</a></p><p class="label">This example demonstrates an analytical method, not the cause of Legion Attack!'s retention performance.</p></section><div class="case-footer"><p class="foot">Game artwork and footage belong to their respective owners. Public balancing examples use fictional data.</p><a href="../index.html#work">← Back to selected work</a></div></main><footer class="wrap footer"><span>© 2026 Koh Chee Hoe</span><a href="#main">Back to top</a></footer><script>const mb=document.querySelector('.menu-button'),mn=document.getElementById('mobile-nav');mb.addEventListener('click',()=>{const open=mb.getAttribute('aria-expanded')==='true';mb.setAttribute('aria-expanded',String(!open));mb.setAttribute('aria-label',open?'Open menu':'Close menu');mn.hidden=open;});</script></body></html>
+      <div class="opener">
+        <div>
+          <p class="role">Century Games · Game Designer</p>
+          <h1>Legion Attack!</h1>
+          <p class="lead">
+            Troop stats doubled at each upgrade. Enemies grew by a fixed amount every stage. I balanced
+            the rewards that set the pace of upgrades and the stats on both sides of each fight.
+          </p>
+          <a href="#curve">Try the progression model ↓</a>
+        </div>
+        <a href="#screens"
+          ><img
+            class="cover"
+            src="../assets/legion-store-battles.webp"
+            alt="Troop formation on the battlefield"
+        /></a>
+      </div>
+      <section>
+        <h2>How strong is the player at this stage?</h2>
+        <p>
+          I set stage, dungeon and boss drops, and balanced troops, heroes, enemies and bosses. We kept
+          the doubling rule and tuned the enemy stat increase against when we expected players to
+          upgrade.
+        </p>
+        <p>
+          A player who gets fewer resources can reach an encounter just before an upgrade. A luckier
+          player might arrive just after it, with twice the troop stats. Balancing only around the
+          average misses both experiences.
+        </p>
+      </section>
+      <section class="lab" id="curve">
+        <small>Interactive example · Fictional values</small>
+        <h2>Move the upgrade timing</h2>
+        <p>
+          Each stage grants resources before combat. At 50, 140 and 260 total resources the troop
+          upgrades. Pick a resource rate, then change how much strength enemies gain each stage.
+        </p>
+        <div class="options" role="group" aria-label="Resources per stage">
+          <button data-rate="8" aria-pressed="false">Fewer · 8</button
+          ><button data-rate="10" aria-pressed="true">Expected · 10</button
+          ><button data-rate="13" aria-pressed="false">More · 13</button>
+        </div>
+        <label
+          >Enemy gain per stage <output id="gain">15</output
+          ><input id="slope" type="range" min="5" max="30" value="15"
+        /></label>
+        <svg
+          id="plot"
+          viewBox="0 0 490 208"
+          role="img"
+          aria-label="Stepwise troop strength versus linear enemy strength across 30 stages"
+        ></svg>
+        <div class="key"><b>━ Troop strength</b> <b>┄ Enemy strength</b></div>
+        <p role="status" id="curveResult"></p>
+        <p>
+          Watch the stages just before an upgrade. If only the low-resource player falls behind, I’d
+          check the reward spread before making every encounter easier. Strength alone can’t predict a
+          win.
+        </p>
+      </section>
+      <section>
+        <h2>From a spreadsheet to a roster</h2>
+        <p>
+          We started with spreadsheets and charts. Later, the team’s player bot generator used the
+          economy model to estimate which roster a player could afford at a given stage. Varying the
+          resources gave us a range of plausible opponents for the enemy curve.
+        </p>
+        <p>
+          Legion Attack! was among the stronger retention performers I worked on. I can’t isolate the
+          effect of a single balance decision on that result.
+        </p>
+        <p>
+          I worked on both builds shown in the
+          <a href="https://www.youtube.com/watch?v=Qf5YnUXmDcs">earlier recording</a> and
+          <a href="https://www.youtube.com/watch?v=cKFKzhEtm-g">later gameplay footage</a>.
+        </p>
+      </section>
+      <figure>
+        <div id="screens" class="screens">
+          <a href="../assets/legion-store-battles.webp"
+            ><img
+              loading="lazy"
+              src="../assets/legion-store-battles.webp"
+              alt="Troops facing enemies" /></a
+          ><a href="../assets/legion-store-merge.webp"
+            ><img loading="lazy" src="../assets/legion-store-merge.webp" alt="Merging troops" /></a
+          ><a href="../assets/legion-store-heroes.webp"
+            ><img loading="lazy" src="../assets/legion-store-heroes.webp" alt="Hero roster" /></a
+          ><a href="../assets/legion-store-progression.webp"
+            ><img
+              loading="lazy"
+              src="../assets/legion-store-progression.webp"
+              alt="Battle progression" /></a
+          ><a href="../assets/legion-store-challenge.webp"
+            ><img loading="lazy" src="../assets/legion-store-challenge.webp" alt="Boss battle"
+          /></a>
+        </div>
+        <figcaption>
+          Current
+          <a href="https://play.google.com/store/apps/details?id=com.fun.cozy.brain&amp;hl=en_SG"
+            >Google Play images</a
+          >. Some features differ from the builds I worked on.
+        </figcaption>
+      </figure>
+      <p>
+        <a href="../tools/balance-workspace.html#spike"
+          >Try a different pacing problem in the balancing workspace →</a
+        >
+      </p>
+
+      <nav class="next">
+        <a href="../index.html#work">← All projects</a
+        ><a href="my-food-factory.html">My Food Factory →</a>
+      </nav>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="foot">
+          <h2>Get in touch</h2>
+          <a href="mailto:ahh_hoe@hotmail.com">ahh_hoe@hotmail.com</a
+          ><a href="https://www.linkedin.com/in/kohcheehoe">LinkedIn ↗</a
+          ><a download href="../Koh_Chee_Hoe_Game_Designer_Resume.pdf">Résumé ↓</a>
+        </div>
+        <div class="rights">
+          <span>© 2026 Koh Chee Hoe</span
+          ><span
+            >Game artwork belongs to its respective owners. Interactive examples use fictional
+            data.</span
+          ><a href="#home">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
